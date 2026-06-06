@@ -4,7 +4,7 @@
 
 Build Phase 1 as a local creative research instrument:
 
-1. Prepare the Sands & McDougall data into a compact web-friendly dataset.
+1. Prepare the Sands & McDougall data into a local SQLite database and compact derived datasets where useful.
 2. Scaffold a React, TypeScript, and MapLibre map.
 3. Support click-to-nearest archival listing lookup.
 4. Display the selected listing and its quality metadata.
@@ -22,13 +22,15 @@ Build Phase 1 as a local creative research instrument:
   - exclude `Locality Level`
   - keep `Street Level` available as an opt-in exploratory mode
 - Preserve enough fields for map inspection, prompt grounding, and later experiments.
-- Write generated output to ignored files under `data/`.
+- Write a generated SQLite database to `data/at-this-address.sqlite`.
+- Keep the schema portable enough to move to Postgres/PostGIS later.
+- Keep JSON output as a secondary debugging/static-prototype artifact, not the primary app data store.
 - Emit stats on record counts by year and quality tier.
 
 ### 2. Map Prototype
 
 - Scaffold a minimal React and TypeScript app.
-- Load the generated listings dataset.
+- Query listings through a small local API backed by SQLite.
 - Render Melbourne with MapLibre.
 - Add clustered historical points.
 - Query nearest listing on map click.

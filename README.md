@@ -54,6 +54,8 @@ npm run build:listings -- --mode exploratory
 npm run build:listings -- --mode all
 ```
 
+The next data-store target is SQLite: `data/at-this-address.sqlite`. SQLite is the Phase 1 choice because the app is local, single-user, and exploratory. The schema and query layer should stay close to a future Postgres/PostGIS shape. See [docs/architecture-decisions.md](docs/architecture-decisions.md).
+
 ## Development Status
 
 This repository currently contains project notes, dataset inspection documentation, and the first data pipeline script. The application has not been scaffolded yet.
