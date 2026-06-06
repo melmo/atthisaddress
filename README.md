@@ -79,6 +79,21 @@ Current endpoints:
 - `GET /api/listings/nearest?longitude=144.9631&latitude=-37.8136&limit=3`
 - `GET /api/listings?bbox=144.95,-37.82,144.98,-37.79&year=1896&limit=100`
 
+## Frontend
+
+Run the local API and frontend in separate terminals:
+
+```sh
+npm run serve:api
+npm run dev
+```
+
+Then open:
+
+`http://127.0.0.1:5173`
+
+The map reads `VITE_MAPBOX_ACCESS_TOKEN` and `VITE_API_BASE_URL` from `.env`.
+
 ## Environment
 
 Copy the example env file and add a Mapbox public access token:
@@ -96,6 +111,6 @@ See [docs/environment.md](docs/environment.md).
 
 ## Development Status
 
-This repository currently contains project notes, dataset inspection documentation, JSON/SQLite data pipeline scripts, and a small SQLite-backed local API. The frontend application has not been scaffolded yet.
+This repository currently contains project notes, dataset inspection documentation, JSON/SQLite data pipeline scripts, a small SQLite-backed local API, and the first Mapbox map interface.
 
 See [project.md](project.md) for the fuller concept, prompting philosophy, and future experiment ideas.

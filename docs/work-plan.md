@@ -37,12 +37,13 @@ Build Phase 1 as a local creative research instrument:
 
 ### 3. Map Prototype
 
-- Scaffold a minimal React and TypeScript app.
-- Read `VITE_MAPBOX_ACCESS_TOKEN` from local env.
-- Query listings through a small local API backed by SQLite.
-- Render Melbourne with Mapbox.
-- Add clustered historical points.
-- Query nearest listing on map click.
+- [x] Scaffold a minimal React and TypeScript app.
+- [x] Read `VITE_MAPBOX_ACCESS_TOKEN` from local env.
+- [x] Query listings through a small local API backed by SQLite.
+- [x] Render Melbourne with Mapbox.
+- [x] Add clustered historical points.
+- [x] Query nearest listing on map click.
+- [ ] Visually QA map rendering in browser once the browser surface is available.
 
 ### 4. Generation Prototype
 
