@@ -75,6 +75,7 @@ function toFeatureCollection(listings: ListingPoint[]): GeoJSON.FeatureCollectio
     type: "FeatureCollection",
     features: listings.map((listing) => ({
       type: "Feature",
+      id: listing.vdpid,
       geometry: {
         type: "Point",
         coordinates: [listing.longitude, listing.latitude],
@@ -104,6 +105,7 @@ function ExplorePage() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const popupRef = useRef<mapboxgl.Popup | null>(null);
+  const hoveredPinRef = useRef<string | number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const selectedYearRef = useRef<number | "all">("all");
   const [selectedYear, setSelectedYear] = useState<number | "all">("all");
@@ -237,9 +239,24 @@ function ExplorePage() {
         source: "listings",
         filter: ["!", ["has", "point_count"]],
         paint: {
-          "circle-color": "#0f766e",
-          "circle-radius": 5,
-          "circle-stroke-width": 1,
+          "circle-color": [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            "#e11d48",
+            "#0f766e",
+          ],
+          "circle-radius": [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            8,
+            5,
+          ],
+          "circle-stroke-width": [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            2,
+            1,
+          ],
           "circle-stroke-color": "#f8fafc",
           "circle-opacity": 0.86,
         },
@@ -273,6 +290,24 @@ function ExplorePage() {
       map.getCanvas().style.cursor = "pointer";
     });
     map.on("mouseleave", "clusters", () => {
+      map.getCanvas().style.cursor = "";
+    });
+
+    map.on("mouseenter", "unclustered-point", (event) => {
+      const featureId = event.features?.[0]?.id;
+      if (featureId === undefined) return;
+
+      map.getCanvas().style.cursor = "pointer";
+      hoveredPinRef.current = featureId;
+      map.setFeatureState({ source: "listings", id: featureId }, { hover: true });
+    });
+
+    map.on("mouseleave", "unclustered-point", () => {
+      if (hoveredPinRef.current !== null) {
+        map.setFeatureState({ source: "listings", id: hoveredPinRef.current }, { hover: false });
+      }
+
+      hoveredPinRef.current = null;
       map.getCanvas().style.cursor = "";
     });
 
