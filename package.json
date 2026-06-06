@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:listings": "node scripts/build-listings.mjs"
+    "build:listings": "node scripts/build-listings.mjs",
+    "build:sqlite": "node scripts/build-sqlite.mjs"
   }
 }

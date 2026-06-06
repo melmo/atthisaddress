@@ -23,6 +23,7 @@ pnpm-debug.log*
 data/raw/
 data/listings.json
 data/listings.*.json
+data/*.stats.json
 data/*.sqlite
 data/*.sqlite-*
 

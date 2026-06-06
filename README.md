@@ -39,12 +39,15 @@ Build the practical Phase 1 listings dataset from the local raw CSV:
 
 ```sh
 npm run build:listings
+npm run build:sqlite
 ```
 
-The script reads `data/raw/sands-mcdougall/sands_mcdougall_public.csv` and writes ignored generated files:
+The scripts read `data/raw/sands-mcdougall/sands_mcdougall_public.csv` and write ignored generated files:
 
 - `data/listings.json`
 - `data/listings.stats.json`
+- `data/at-this-address.sqlite`
+- `data/at-this-address.stats.json`
 
 The default `practical` mode includes `Street Address Match` and `Street Address Interpolated` records. Other modes are available:
 
@@ -52,12 +55,13 @@ The default `practical` mode includes `Street Address Match` and `Street Address
 npm run build:listings -- --mode strict
 npm run build:listings -- --mode exploratory
 npm run build:listings -- --mode all
+npm run build:sqlite -- --mode exploratory
 ```
 
-The next data-store target is SQLite: `data/at-this-address.sqlite`. SQLite is the Phase 1 choice because the app is local, single-user, and exploratory. The schema and query layer should stay close to a future Postgres/PostGIS shape. See [docs/architecture-decisions.md](docs/architecture-decisions.md).
+SQLite is the primary Phase 1 data store. It is generated at `data/at-this-address.sqlite`; the JSON output remains useful for debugging and static experiments. SQLite is the Phase 1 choice because the app is local, single-user, and exploratory. The schema and query layer should stay close to a future Postgres/PostGIS shape. See [docs/architecture-decisions.md](docs/architecture-decisions.md).
 
 ## Development Status
 
-This repository currently contains project notes, dataset inspection documentation, and the first data pipeline script. The application has not been scaffolded yet.
+This repository currently contains project notes, dataset inspection documentation, and the first JSON/SQLite data pipeline scripts. The application has not been scaffolded yet.
 
 See [project.md](project.md) for the fuller concept, prompting philosophy, and future experiment ideas.

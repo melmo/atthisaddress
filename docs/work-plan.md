@@ -14,20 +14,28 @@ Build Phase 1 as a local creative research instrument:
 
 ### 1. Data Pipeline
 
-- Read the full local WFS CSV from `data/raw/sands-mcdougall/sands_mcdougall_public.csv`.
-- Parse WKT point geometry into longitude/latitude.
-- Apply a default Phase 1 filter:
+- [x] Read the full local WFS CSV from `data/raw/sands-mcdougall/sands_mcdougall_public.csv`.
+- [x] Parse WKT point geometry into longitude/latitude.
+- [x] Apply a default Phase 1 filter:
   - include `Street Address Match`
   - include `Street Address Interpolated`
   - exclude `Locality Level`
   - keep `Street Level` available as an opt-in exploratory mode
-- Preserve enough fields for map inspection, prompt grounding, and later experiments.
-- Write a generated SQLite database to `data/at-this-address.sqlite`.
-- Keep the schema portable enough to move to Postgres/PostGIS later.
-- Keep JSON output as a secondary debugging/static-prototype artifact, not the primary app data store.
-- Emit stats on record counts by year and quality tier.
+- [x] Preserve enough fields for map inspection, prompt grounding, and later experiments.
+- [x] Write a generated SQLite database to `data/at-this-address.sqlite`.
+- [x] Keep the schema portable enough to move to Postgres/PostGIS later.
+- [x] Keep JSON output as a secondary debugging/static-prototype artifact, not the primary app data store.
+- [x] Emit stats on record counts by year and quality tier.
 
-### 2. Map Prototype
+### 2. Local API
+
+- Add a small local API backed by SQLite.
+- Support `GET /api/listings/:id`.
+- Support `GET /api/listings/nearest?longitude=&latitude=`.
+- Support viewport queries for the map, probably `GET /api/listings?bbox=west,south,east,north&year=`.
+- Keep the API contract close to a future Postgres/PostGIS implementation.
+
+### 3. Map Prototype
 
 - Scaffold a minimal React and TypeScript app.
 - Query listings through a small local API backed by SQLite.
@@ -35,7 +43,7 @@ Build Phase 1 as a local creative research instrument:
 - Add clustered historical points.
 - Query nearest listing on map click.
 
-### 3. Generation Prototype
+### 4. Generation Prototype
 
 - Add a small server/API route or local endpoint for OpenAI calls.
 - Start with the prompt in `project.md`.
