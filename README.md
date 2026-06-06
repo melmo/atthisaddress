@@ -90,7 +90,7 @@ npm run dev
 
 Then open:
 
-`http://127.0.0.1:5173`
+`http://127.0.0.1:5173/explore`
 
 The map reads `VITE_MAPBOX_ACCESS_TOKEN` and `VITE_API_BASE_URL` from `.env`.
 

@@ -100,7 +100,7 @@ async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-function App() {
+function ExplorePage() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const popupRef = useRef<mapboxgl.Popup | null>(null);
@@ -365,6 +365,28 @@ function App() {
       </aside>
     </main>
   );
+}
+
+function HomePage() {
+  return (
+    <main className="home-page">
+      <section className="home-content">
+        <p className="eyebrow">At This Address</p>
+        <h1>Historical business listings as a field instrument.</h1>
+        <p>
+          A local map for moving through Sands & McDougall directory records, spatial uncertainty,
+          trades, addresses, and archival residue.
+        </p>
+        <a className="explore-link" href="/explore">Open explore</a>
+      </section>
+    </main>
+  );
+}
+
+function App() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/explore") return <ExplorePage />;
+  return <HomePage />;
 }
 
 createRoot(document.getElementById("root")!).render(<App />);
