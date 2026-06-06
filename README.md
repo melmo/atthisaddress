@@ -33,8 +33,29 @@ Current local inspection found:
 
 Large raw downloads are stored locally under `data/raw/` and intentionally ignored by git.
 
+## Data Pipeline
+
+Build the practical Phase 1 listings dataset from the local raw CSV:
+
+```sh
+npm run build:listings
+```
+
+The script reads `data/raw/sands-mcdougall/sands_mcdougall_public.csv` and writes ignored generated files:
+
+- `data/listings.json`
+- `data/listings.stats.json`
+
+The default `practical` mode includes `Street Address Match` and `Street Address Interpolated` records. Other modes are available:
+
+```sh
+npm run build:listings -- --mode strict
+npm run build:listings -- --mode exploratory
+npm run build:listings -- --mode all
+```
+
 ## Development Status
 
-This repository currently contains project notes and dataset inspection documentation. The application and data pipeline have not been scaffolded yet.
+This repository currently contains project notes, dataset inspection documentation, and the first data pipeline script. The application has not been scaffolded yet.
 
 See [project.md](project.md) for the fuller concept, prompting philosophy, and future experiment ideas.

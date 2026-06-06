@@ -1,0 +1,9 @@
+{
+  "name": "at-this-address",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:listings": "node scripts/build-listings.mjs"
+  }
+}
