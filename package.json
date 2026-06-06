@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build:listings": "node scripts/build-listings.mjs",
-    "build:sqlite": "node scripts/build-sqlite.mjs"
+    "build:sqlite": "node scripts/build-sqlite.mjs",
+    "serve:api": "node scripts/serve-api.mjs"
   }
 }

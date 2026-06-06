@@ -29,11 +29,11 @@ Build Phase 1 as a local creative research instrument:
 
 ### 2. Local API
 
-- Add a small local API backed by SQLite.
-- Support `GET /api/listings/:id`.
-- Support `GET /api/listings/nearest?longitude=&latitude=`.
-- Support viewport queries for the map, probably `GET /api/listings?bbox=west,south,east,north&year=`.
-- Keep the API contract close to a future Postgres/PostGIS implementation.
+- [x] Add a small local API backed by SQLite.
+- [x] Support `GET /api/listings/:id`.
+- [x] Support `GET /api/listings/nearest?longitude=&latitude=`.
+- [x] Support viewport queries for the map: `GET /api/listings?bbox=west,south,east,north&year=`.
+- [x] Keep the API contract close to a future Postgres/PostGIS implementation.
 
 ### 3. Map Prototype
 

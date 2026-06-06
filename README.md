@@ -60,8 +60,27 @@ npm run build:sqlite -- --mode exploratory
 
 SQLite is the primary Phase 1 data store. It is generated at `data/at-this-address.sqlite`; the JSON output remains useful for debugging and static experiments. SQLite is the Phase 1 choice because the app is local, single-user, and exploratory. The schema and query layer should stay close to a future Postgres/PostGIS shape. See [docs/architecture-decisions.md](docs/architecture-decisions.md).
 
+## Local API
+
+Start the SQLite-backed local API:
+
+```sh
+npm run serve:api
+```
+
+Default URL:
+
+`http://127.0.0.1:5174`
+
+Current endpoints:
+
+- `GET /api/health`
+- `GET /api/listings/:id`
+- `GET /api/listings/nearest?longitude=144.9631&latitude=-37.8136&limit=3`
+- `GET /api/listings?bbox=144.95,-37.82,144.98,-37.79&year=1896&limit=100`
+
 ## Development Status
 
-This repository currently contains project notes, dataset inspection documentation, and the first JSON/SQLite data pipeline scripts. The application has not been scaffolded yet.
+This repository currently contains project notes, dataset inspection documentation, JSON/SQLite data pipeline scripts, and a small SQLite-backed local API. The frontend application has not been scaffolded yet.
 
 See [project.md](project.md) for the fuller concept, prompting philosophy, and future experiment ideas.
