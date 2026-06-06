@@ -5,7 +5,7 @@
 Build Phase 1 as a local creative research instrument:
 
 1. Prepare the Sands & McDougall data into a local SQLite database and compact derived datasets where useful.
-2. Scaffold a React, TypeScript, and MapLibre map.
+2. Scaffold a React, TypeScript, and Mapbox map.
 3. Support click-to-nearest archival listing lookup.
 4. Display the selected listing and its quality metadata.
 5. Add a simple OpenAI-backed generation panel for short textual fragments.
@@ -38,8 +38,9 @@ Build Phase 1 as a local creative research instrument:
 ### 3. Map Prototype
 
 - Scaffold a minimal React and TypeScript app.
+- Read `VITE_MAPBOX_ACCESS_TOKEN` from local env.
 - Query listings through a small local API backed by SQLite.
-- Render Melbourne with MapLibre.
+- Render Melbourne with Mapbox.
 - Add clustered historical points.
 - Query nearest listing on map click.
 

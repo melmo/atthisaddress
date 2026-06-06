@@ -9,7 +9,7 @@ The aim is not a polished product yet. The first goal is a fast local instrument
 Phase 1 is intended to build:
 
 - A repeatable data pipeline for the Victorian Government Historical Business Listings dataset.
-- A React, TypeScript, and MapLibre map interface.
+- A React, TypeScript, and Mapbox map interface.
 - Click-to-nearest-listing exploration.
 - A generation panel that sends selected records to an OpenAI model and displays a short textual fragment.
 
@@ -78,6 +78,21 @@ Current endpoints:
 - `GET /api/listings/:id`
 - `GET /api/listings/nearest?longitude=144.9631&latitude=-37.8136&limit=3`
 - `GET /api/listings?bbox=144.95,-37.82,144.98,-37.79&year=1896&limit=100`
+
+## Environment
+
+Copy the example env file and add a Mapbox public access token:
+
+```sh
+cp .env.example .env
+```
+
+Required for the future map frontend:
+
+- `VITE_MAPBOX_ACCESS_TOKEN`
+- `VITE_API_BASE_URL`
+
+See [docs/environment.md](docs/environment.md).
 
 ## Development Status
 
