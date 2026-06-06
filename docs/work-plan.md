@@ -1,0 +1,48 @@
+# Work Plan
+
+## Current Focus
+
+Build Phase 1 as a local creative research instrument:
+
+1. Prepare the Sands & McDougall data into a compact web-friendly dataset.
+2. Scaffold a React, TypeScript, and MapLibre map.
+3. Support click-to-nearest archival listing lookup.
+4. Display the selected listing and its quality metadata.
+5. Add a simple OpenAI-backed generation panel for short textual fragments.
+
+## Immediate Next Steps
+
+### 1. Data Pipeline
+
+- Read the full local WFS CSV from `data/raw/sands-mcdougall/sands_mcdougall_public.csv`.
+- Parse WKT point geometry into longitude/latitude.
+- Apply a default Phase 1 filter:
+  - include `Street Address Match`
+  - include `Street Address Interpolated`
+  - exclude `Locality Level`
+  - keep `Street Level` available as an opt-in exploratory mode
+- Preserve enough fields for map inspection, prompt grounding, and later experiments.
+- Write generated output to ignored files under `data/`.
+- Emit stats on record counts by year and quality tier.
+
+### 2. Map Prototype
+
+- Scaffold a minimal React and TypeScript app.
+- Load the generated listings dataset.
+- Render Melbourne with MapLibre.
+- Add clustered historical points.
+- Query nearest listing on map click.
+
+### 3. Generation Prototype
+
+- Add a small server/API route or local endpoint for OpenAI calls.
+- Start with the prompt in `project.md`.
+- Display generated text beside the selected archival record.
+
+## Deferred
+
+- Small-model comparison.
+- Local model inference.
+- Embeddings and latent-space visualisation.
+- Location-aware audio walk.
+- Any heavy design polish.
