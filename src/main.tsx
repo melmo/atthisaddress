@@ -59,6 +59,7 @@ const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN as string | undefi
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "http://127.0.0.1:5174";
 const DIRECTORY_YEARS = [1896, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1974];
 const MELBOURNE: [number, number] = [144.9631, -37.8136];
+const IMMERSIVE_MAP_STYLE = "mapbox://styles/melmo/cmq1wwm0r000j01sn6ks0ekc3";
 
 function display(value: string | number | null | undefined) {
   if (value === null || value === undefined || value === "") return "—";
@@ -87,6 +88,28 @@ function toFeatureCollection(listings: ListingPoint[]): GeoJSON.FeatureCollectio
         business_name: listing.business_name,
         address: listing.address,
         qa_locationtype: listing.qa_locationtype,
+      },
+    })),
+  };
+}
+
+function toNearestFeatureCollection(listings: Listing[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  return {
+    type: "FeatureCollection",
+    features: listings.map((listing, index) => ({
+      type: "Feature",
+      id: listing.vdpid,
+      geometry: {
+        type: "Point",
+        coordinates: [listing.longitude, listing.latitude],
+      },
+      properties: {
+        index: index + 1,
+        vdpid: listing.vdpid,
+        directory: listing.directory,
+        business_type: listing.business_type,
+        business_name: listing.business_name,
+        address: listing.address,
       },
     })),
   };
@@ -403,17 +426,158 @@ function ExplorePage() {
 }
 
 function HomePage() {
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<mapboxgl.Map | null>(null);
+  const [nearestListings, setNearestListings] = useState<Listing[]>([]);
+  const [status, setStatus] = useState("Click anywhere on the map");
+  const [error, setError] = useState<string | null>(null);
+
+  const revealNearest = useCallback(async (longitude: number, latitude: number) => {
+    const map = mapRef.current;
+    const source = map?.getSource("nearest-listings") as mapboxgl.GeoJSONSource | undefined;
+    if (!map || !source) return;
+
+    try {
+      setStatus("Reading the nearest records");
+      const data = await fetchJson<ApiNearestResponse>(
+        `${API_BASE_URL}/api/listings/nearest?longitude=${longitude}&latitude=${latitude}&limit=5&radius=0.08`,
+      );
+      setNearestListings(data.listings);
+      source.setData(toNearestFeatureCollection(data.listings));
+      setStatus(data.listings.length ? "Nearest records revealed" : "No nearby listings found");
+      setError(null);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load nearby listings");
+      setStatus("Lookup failed");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!mapContainerRef.current || mapRef.current || !MAPBOX_TOKEN) return;
+
+    mapboxgl.accessToken = MAPBOX_TOKEN;
+    const map = new mapboxgl.Map({
+      container: mapContainerRef.current,
+      style: IMMERSIVE_MAP_STYLE,
+      center: MELBOURNE,
+      zoom: 12.4,
+      pitch: 0,
+      attributionControl: true,
+    });
+
+    mapRef.current = map;
+    map.addControl(new mapboxgl.NavigationControl({ visualizePitch: false }), "top-left");
+
+    map.on("load", () => {
+      map.addSource("nearest-listings", {
+        type: "geojson",
+        data: toNearestFeatureCollection([]),
+      });
+
+      map.addLayer({
+        id: "nearest-listing-halos",
+        type: "circle",
+        source: "nearest-listings",
+        paint: {
+          "circle-color": "#f8fafc",
+          "circle-radius": 12,
+          "circle-opacity": 0.86,
+          "circle-blur": 0.15,
+        },
+      });
+
+      map.addLayer({
+        id: "nearest-listing-points",
+        type: "circle",
+        source: "nearest-listings",
+        paint: {
+          "circle-color": "#e11d48",
+          "circle-radius": 6,
+          "circle-stroke-width": 1.5,
+          "circle-stroke-color": "#111827",
+          "circle-opacity": 0.96,
+        },
+      });
+
+      map.addLayer({
+        id: "nearest-listing-labels",
+        type: "symbol",
+        source: "nearest-listings",
+        layout: {
+          "text-field": ["to-string", ["get", "index"]],
+          "text-size": 11,
+          "text-font": ["DIN Offc Pro Medium", "Arial Unicode MS Bold"],
+          "text-allow-overlap": true,
+        },
+        paint: {
+          "text-color": "#ffffff",
+        },
+      });
+    });
+
+    map.on("click", (event) => {
+      void revealNearest(event.lngLat.lng, event.lngLat.lat);
+    });
+
+    map.on("mouseenter", "nearest-listing-points", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+
+    map.on("mouseleave", "nearest-listing-points", () => {
+      map.getCanvas().style.cursor = "";
+    });
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, [revealNearest]);
+
+  if (!MAPBOX_TOKEN) {
+    return (
+      <main className="missing-env">
+        <section>
+          <p className="eyebrow">At This Address</p>
+          <h1>Mapbox token required</h1>
+          <p>Add <code>VITE_MAPBOX_ACCESS_TOKEN</code> to <code>.env</code>, then restart the dev server.</p>
+        </section>
+      </main>
+    );
+  }
+
   return (
-    <main className="home-page">
-      <section className="home-content">
-        <p className="eyebrow">At This Address</p>
-        <h1>Historical business listings as a field instrument.</h1>
-        <p>
-          A local map for moving through Sands & McDougall directory records, spatial uncertainty,
-          trades, addresses, and archival residue.
-        </p>
-        <a className="explore-link" href="/explore">Open explore</a>
-      </section>
+    <main className="immersive-shell">
+      <div ref={mapContainerRef} className="map-canvas" />
+      <aside className="immersive-panel">
+        <header className="panel-header">
+          <p className="eyebrow">At This Address</p>
+          <h1>Click the surface of the city.</h1>
+          <p>The map remains quiet until a point is chosen. The five nearest directory records appear as numbered fragments.</p>
+        </header>
+
+        <section className="nearest-list" aria-label="Nearest listings">
+          {nearestListings.length === 0 ? (
+            <p className="empty-state">No records selected yet.</p>
+          ) : (
+            nearestListings.map((listing, index) => (
+              <article key={listing.vdpid} className="nearest-item">
+                <span className="nearest-index">{index + 1}</span>
+                <div>
+                  <h2>{listingTitle(listing)}</h2>
+                  <p>{display(listing.directory)} · {display(listing.address)}</p>
+                  <p>{display(listing.business_type)} · {display(listing.qa_locationtype)}</p>
+                </div>
+              </article>
+            ))
+          )}
+        </section>
+
+        <footer className="panel-footer">
+          <span>{status}</span>
+          <a href="/explore">Open archive explorer</a>
+        </footer>
+        {error ? <p className="error-text">{error}</p> : null}
+      </aside>
     </main>
   );
 }

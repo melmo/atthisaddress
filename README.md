@@ -90,9 +90,14 @@ npm run dev
 
 Then open:
 
-`http://127.0.0.1:5173/explore`
+`http://127.0.0.1:5173`
 
 The map reads `VITE_MAPBOX_ACCESS_TOKEN` and `VITE_API_BASE_URL` from `.env`.
+
+Routes:
+
+- `/`: immersive map experience. The map starts quiet; click anywhere to reveal the nearest five listings.
+- `/explore`: archive explorer. Shows clustered listing points and supports year filtering.
 
 ## Environment
 
