@@ -32,6 +32,10 @@ select {
   font: inherit;
 }
 
+button {
+  cursor: pointer;
+}
+
 .app-shell {
   position: relative;
   width: 100%;
@@ -289,6 +293,11 @@ code {
   background: rgb(248 250 252 / 8%);
 }
 
+.nearest-item.is-selected {
+  border-color: rgb(251 113 133 / 70%);
+  background: rgb(251 113 133 / 14%);
+}
+
 .nearest-index {
   display: grid;
   width: 28px;
@@ -311,6 +320,41 @@ code {
   margin: 0 0 4px;
   font-size: 0.84rem;
   line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+
+.nearest-item button {
+  min-height: 32px;
+  margin-block-start: 6px;
+  border: 1px solid rgb(248 250 252 / 24%);
+  border-radius: 6px;
+  padding: 0 10px;
+  background: rgb(248 250 252 / 12%);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 720;
+}
+
+.nearest-item button:hover {
+  background: rgb(248 250 252 / 20%);
+}
+
+.generated-fragment {
+  border: 1px solid rgb(248 250 252 / 14%);
+  border-radius: 7px;
+  padding: 12px;
+  background: rgb(0 0 0 / 18%);
+}
+
+.generated-fragment h2 {
+  margin-block-end: 8px;
+}
+
+.generated-fragment p {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 

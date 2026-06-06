@@ -55,6 +55,13 @@ type ApiNearestResponse = {
   listings: Listing[];
 };
 
+type ApiGenerateResponse = {
+  vdpid: number;
+  model: string;
+  text: string;
+  response_id: string;
+};
+
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN as string | undefined;
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "http://127.0.0.1:5174";
 const DIRECTORY_YEARS = [1896, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1974];
@@ -115,8 +122,18 @@ function toNearestFeatureCollection(listings: Listing[]): GeoJSON.FeatureCollect
   };
 }
 
-async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(url, { signal });
+async function fetchJson<T>(url: string, signal?: AbortSignal, options: RequestInit = {}): Promise<T> {
+  const headers = options.body
+    ? {
+        "content-type": "application/json",
+        ...options.headers,
+      }
+    : options.headers;
+  const response = await fetch(url, {
+    ...options,
+    signal,
+    headers,
+  });
   if (!response.ok) {
     const message = await response.text();
     throw new Error(message || `Request failed: ${response.status}`);
@@ -429,6 +446,9 @@ function HomePage() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const [nearestListings, setNearestListings] = useState<Listing[]>([]);
+  const [selectedGenerationId, setSelectedGenerationId] = useState<number | null>(null);
+  const [generatedText, setGeneratedText] = useState<string | null>(null);
+  const [generationStatus, setGenerationStatus] = useState("No fragment generated yet");
   const [status, setStatus] = useState("Click anywhere on the map");
   const [error, setError] = useState<string | null>(null);
 
@@ -443,12 +463,33 @@ function HomePage() {
         `${API_BASE_URL}/api/listings/nearest?longitude=${longitude}&latitude=${latitude}&limit=5&radius=0.08`,
       );
       setNearestListings(data.listings);
+      setSelectedGenerationId(null);
+      setGeneratedText(null);
+      setGenerationStatus("No fragment generated yet");
       source.setData(toNearestFeatureCollection(data.listings));
       setStatus(data.listings.length ? "Nearest records revealed" : "No nearby listings found");
       setError(null);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not load nearby listings");
       setStatus("Lookup failed");
+    }
+  }, []);
+
+  const generateFragment = useCallback(async (listing: Listing) => {
+    try {
+      setSelectedGenerationId(listing.vdpid);
+      setGenerationStatus("Generating fragment");
+      setGeneratedText(null);
+      const data = await fetchJson<ApiGenerateResponse>(`${API_BASE_URL}/api/generate`, undefined, {
+        method: "POST",
+        body: JSON.stringify({ vdpid: listing.vdpid }),
+      });
+      setGeneratedText(data.text);
+      setGenerationStatus(`Generated with ${data.model}`);
+      setError(null);
+    } catch (caught) {
+      setGenerationStatus("Generation failed");
+      setError(caught instanceof Error ? caught.message : "Could not generate fragment");
     }
   }, []);
 
@@ -560,16 +601,24 @@ function HomePage() {
             <p className="empty-state">No records selected yet.</p>
           ) : (
             nearestListings.map((listing, index) => (
-              <article key={listing.vdpid} className="nearest-item">
+              <article key={listing.vdpid} className={selectedGenerationId === listing.vdpid ? "nearest-item is-selected" : "nearest-item"}>
                 <span className="nearest-index">{index + 1}</span>
                 <div>
                   <h2>{listingTitle(listing)}</h2>
                   <p>{display(listing.directory)} · {display(listing.address)}</p>
                   <p>{display(listing.business_type)} · {display(listing.qa_locationtype)}</p>
+                  <button type="button" onClick={() => void generateFragment(listing)}>
+                    Generate fragment
+                  </button>
                 </div>
               </article>
             ))
           )}
+        </section>
+
+        <section className="generated-fragment" aria-label="Generated fragment">
+          <h2>Fragment</h2>
+          <p>{generatedText ?? generationStatus}</p>
         </section>
 
         <footer className="panel-footer">

@@ -47,9 +47,10 @@ Build Phase 1 as a local creative research instrument:
 
 ### 4. Generation Prototype
 
-- Add a small server/API route or local endpoint for OpenAI calls.
-- Start with the prompt in `project.md`.
-- Display generated text beside the selected archival record.
+- [x] Add a small server/API route or local endpoint for OpenAI calls.
+- [x] Start with the prompt in `project.md`.
+- [x] Display generated text beside the selected archival record.
+- [ ] Store generated fragments and prompt/model metadata in SQLite.
 
 ## Deferred
 

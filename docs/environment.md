@@ -13,6 +13,8 @@ Then add a Mapbox public access token:
 ```sh
 VITE_MAPBOX_ACCESS_TOKEN=pk.your_mapbox_token_here
 VITE_API_BASE_URL=http://127.0.0.1:5174
+OPENAI_API_KEY=sk-your_openai_api_key_here
+OPENAI_MODEL=gpt-4.1-mini
 ```
 
 `.env` is ignored by git. `.env.example` is committed as documentation only.
@@ -43,6 +45,22 @@ Start the API with:
 ```sh
 npm run serve:api
 ```
+
+### `OPENAI_API_KEY`
+
+OpenAI API key used by the local API server for generated fragments.
+
+This value is server-side only. Do not expose it through any `VITE_` variable.
+
+### `OPENAI_MODEL`
+
+Model used for generated archival fragments.
+
+Default:
+
+`gpt-4.1-mini`
+
+The generation endpoint uses OpenAI's Responses API for text output. The implementation is intentionally small so model choice and prompt wording can change quickly during experiments.
 
 ## Map Stack Decision
 

@@ -78,6 +78,7 @@ Current endpoints:
 - `GET /api/listings/:id`
 - `GET /api/listings/nearest?longitude=144.9631&latitude=-37.8136&limit=3`
 - `GET /api/listings?bbox=144.95,-37.82,144.98,-37.79&year=1896&limit=100`
+- `POST /api/generate` with `{ "vdpid": 383113 }`
 
 ## Frontend
 
@@ -96,7 +97,7 @@ The map reads `VITE_MAPBOX_ACCESS_TOKEN` and `VITE_API_BASE_URL` from `.env`.
 
 Routes:
 
-- `/`: immersive map experience. The map starts quiet; click anywhere to reveal the nearest five listings.
+- `/`: immersive map experience. The map starts quiet; click anywhere to reveal the nearest five listings, then generate a short fragment from any revealed record.
 - `/explore`: archive explorer. Shows clustered listing points and supports year filtering.
 
 ## Environment
@@ -111,6 +112,8 @@ Required for the future map frontend:
 
 - `VITE_MAPBOX_ACCESS_TOKEN`
 - `VITE_API_BASE_URL`
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
 
 See [docs/environment.md](docs/environment.md).
 

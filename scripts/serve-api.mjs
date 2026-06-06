@@ -1,12 +1,14 @@
 import http from "node:http";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { readFileSync, existsSync } from "node:fs";
 
 const execFileAsync = promisify(execFile);
 
 const DEFAULT_DATABASE = "data/at-this-address.sqlite";
 const DEFAULT_HOST = "127.0.0.1";
 const DEFAULT_PORT = 5174;
+const DEFAULT_OPENAI_MODEL = "gpt-4.1-mini";
 
 const LISTING_FIELDS = [
   "vdpid",
@@ -60,6 +62,29 @@ const POINT_FIELDS = [
   "latitude",
 ];
 
+function loadDotEnv(path = ".env") {
+  if (!existsSync(path)) return;
+
+  const lines = readFileSync(path, "utf8").split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+
+    const equalsIndex = trimmed.indexOf("=");
+    if (equalsIndex === -1) continue;
+
+    const key = trimmed.slice(0, equalsIndex).trim();
+    let value = trimmed.slice(equalsIndex + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+
+    if (!process.env[key]) {
+      process.env[key] = value;
+    }
+  }
+}
+
 function parseArgs(argv) {
   const options = {
     database: DEFAULT_DATABASE,
@@ -111,6 +136,24 @@ function jsonResponse(response, status, payload) {
     "access-control-allow-origin": "*",
   });
   response.end(body);
+}
+
+async function readJsonBody(request) {
+  let body = "";
+  for await (const chunk of request) {
+    body += chunk.toString("utf8");
+    if (body.length > 64 * 1024) {
+      throw Object.assign(new Error("Request body too large"), { status: 413 });
+    }
+  }
+
+  if (!body.trim()) return {};
+
+  try {
+    return JSON.parse(body);
+  } catch {
+    throw Object.assign(new Error("Invalid JSON body"), { status: 400 });
+  }
 }
 
 function parseNumber(searchParams, name, { min = -Infinity, max = Infinity } = {}) {
@@ -252,11 +295,109 @@ LIMIT ${limit};
   );
 }
 
+function generationPrompt(listing) {
+  return `Given this historical directory entry:
+
+${JSON.stringify({
+  year: listing.directory,
+  business_name: listing.business_name,
+  business_type: listing.business_type,
+  address: listing.address,
+  adopted_locality: listing.adopted_locality,
+  page: listing.page,
+  quality: listing.qa_locationtype,
+  geocode_quality: listing.post_geocode_location_quality,
+}, null, 2)}
+
+Write a short textual fragment inspired by the record.
+
+Do not explain the history.
+Do not tell a story.
+Avoid nostalgia, ghosts, sentimentality, and heritage-tourism language.
+Stay close to physical details.
+Focus on materials, trades, streets, weathering, absence, persistence and unexpected connections.
+Maximum 80 words.
+Return only the fragment.
+
+The output may be poetic, fragmentary, observational or incomplete.`;
+}
+
+function extractResponseText(payload) {
+  if (typeof payload.output_text === "string" && payload.output_text.trim()) {
+    return payload.output_text.trim();
+  }
+
+  const parts = [];
+  for (const item of payload.output ?? []) {
+    for (const content of item.content ?? []) {
+      if (typeof content.text === "string") {
+        parts.push(content.text);
+      }
+    }
+  }
+
+  return parts.join("\n").trim();
+}
+
+async function handleGenerate(database, request) {
+  const { vdpid } = await readJsonBody(request);
+  if (!Number.isInteger(vdpid)) {
+    throw Object.assign(new Error("vdpid is required"), { status: 400 });
+  }
+
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    throw Object.assign(new Error("OPENAI_API_KEY is not configured"), { status: 500 });
+  }
+
+  const listing = await handleGetListing(database, String(vdpid));
+  const model = process.env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL;
+  const openaiResponse = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      "authorization": `Bearer ${apiKey}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      input: [
+        {
+          role: "system",
+          content: "You write concise archival fragments for an experimental historical map. Stay concrete, strange, and unsentimental. Never use ghost, echo, memory, heritage, nostalgia, or tourism language.",
+        },
+        {
+          role: "user",
+          content: generationPrompt(listing),
+        },
+      ],
+      max_output_tokens: 140,
+    }),
+  });
+
+  const payload = await openaiResponse.json();
+  if (!openaiResponse.ok) {
+    throw Object.assign(new Error(payload.error?.message || "OpenAI request failed"), {
+      status: 502,
+    });
+  }
+
+  return {
+    vdpid,
+    model,
+    text: extractResponseText(payload),
+    response_id: payload.id,
+  };
+}
+
 async function route(database, request) {
   const url = new URL(request.url, "http://localhost");
 
   if (request.method === "OPTIONS") {
     return { status: 204, body: null };
+  }
+
+  if (request.method === "POST" && url.pathname === "/api/generate") {
+    return { status: 200, body: await handleGenerate(database, request) };
   }
 
   if (request.method !== "GET") {
@@ -284,6 +425,7 @@ async function route(database, request) {
 }
 
 try {
+  loadDotEnv();
   const options = parseArgs(process.argv.slice(2));
   const server = http.createServer(async (request, response) => {
     try {
@@ -291,7 +433,7 @@ try {
       if (result.status === 204) {
         response.writeHead(204, {
           "access-control-allow-origin": "*",
-          "access-control-allow-methods": "GET, OPTIONS",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
           "access-control-allow-headers": "content-type",
         });
         response.end();
