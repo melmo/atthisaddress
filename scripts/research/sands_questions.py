@@ -786,6 +786,18 @@ def is_inner_north(record: Dict[str, Any]) -> bool:
     return any(locality in locality_text for locality in INNER_NORTH_LOCALITIES)
 
 
+def is_missing_friends(record: Dict[str, Any]) -> bool:
+    text = lower_text(record.get("business_type"), record.get("business_name"), record.get("address"))
+    return bool(
+        re.search(
+            r"\bmissing\s+friends?\b|\benquiry\s+agents?\b|\binquiry\s+agents?\b|"
+            r"\benquiry\s+offices?\b|\binquiry\s+offices?\b|\bprivate\s+detectives?\b|"
+            r"\bdetective\s+agenc(?:y|ies)\b|\bdetectives?\b|\btracing\s+agents?\b",
+            text,
+        )
+    )
+
+
 def is_collins_street(record: Dict[str, Any]) -> bool:
     return (record.get("adopted_street_label") or "").lower() in {"collins street", "collins st"}
 
@@ -1175,6 +1187,7 @@ def compact_record(record: Dict[str, Any]) -> Dict[str, Any]:
         "longitude": record.get("longitude"),
         "latitude": record.get("latitude"),
         "qa_locationtype": record.get("qa_locationtype"),
+        "slv_url": record.get("slv_url"),
     }
 
 
@@ -1332,6 +1345,18 @@ def question_definitions() -> Dict[str, Dict[str, Any]]:
             "notes": [
                 "This is not a count of Chinese-run businesses.",
                 "It only counts explicit textual use of Chinese and will miss names without that marker.",
+            ],
+        },
+        "missing-friends": {
+            "title": "Missing Friends, Enquiry Agents, And Detectives",
+            "description": "Records whose name, trade, or address mentions missing friends, enquiry/inquiry agents, detectives, or tracing agents.",
+            "filter": is_missing_friends,
+            "universe_filter": lambda record: True,
+            "universe_description": "all practical records",
+            "notes": [
+                "This is a keyword slice of a small and ambiguous trade world.",
+                "It may include general inquiry/detective businesses that did not literally advertise missing friends work.",
+                "The spelling `enquiry` and `inquiry` are both matched.",
             ],
         },
     }

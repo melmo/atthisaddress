@@ -24,6 +24,7 @@ Generate one report:
 npm run sands:question -- cordial-makers
 npm run sands:question -- collins-medical
 npm run sands:question -- oyster-bars-bourke
+npm run sands:question -- missing-friends
 npm run sands:question -- noxious-cbd
 npm run sands:question -- rag-trade
 npm run sands:question -- cbd-street-hierarchy
@@ -52,6 +53,7 @@ Generated report folders are ignored by git.
 - `women-ssa-inference`: a less conservative pass combining explicit women title markers with likely given-name gender inferred from the SSA national baby names format.
 - `women-geography`: geography of likely women-run or women-named records by broad area, locality, and street over time.
 - `chinese-signals`: records that explicitly contain `Chinese` in name, trade, or address.
+- `missing-friends`: missing-friends offices, enquiry/inquiry agents, detectives, and tracing/investigation businesses.
 - `chinese-surname-candidates`: exploratory expansion using explicit Chinese text plus Cantonese surname romanisation candidates from the common Chinese surnames table.
 - `noxious-cbd`: heavy, noxious, fuel, animal-product, livestock/meat, and transport-yard records in the CBD core and near-CBD fringe, with a rough physical-site versus office/broker confidence label.
 - `rag-trade`: dressmaking, tailoring, drapery, textile/clothing manufacture, wholesalers/dealers, millinery, footwear, hosiery, fur/leather apparel, knitting/yarn, and raw-textile commerce.
