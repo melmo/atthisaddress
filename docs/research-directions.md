@@ -53,6 +53,20 @@ Women and Chinese proprietor reports are text-signal reports, not demographic co
 - Chinese reports use explicit `Chinese` text plus Cantonese surname candidates.
 - Both require manual verification before publication-level interpretation.
 
+### Women And Chinese Business Capital
+
+The next broad research question is how small businesses obtained startup capital, especially women-run/women-named businesses and Chinese-owned/Chinese-signalled businesses.
+
+For women, the Sands signal rises into the interwar period and then falls sharply after World War II. The current less-conservative women-name pass suggests approximate visibility of 12.1% in 1896, 14.2% in 1905, 16.8% in 1915, 18.9% in 1925, 15.5% in 1935, 15.6% in 1945, 9.6% in 1955, 6.2% in 1965, and 4.6% in 1974. Treat this as directory visibility, not ownership truth. It likely combines a real decline in visible woman sole proprietors with postwar directory modernisation, professionalisation, and company-style naming.
+
+Women appear especially visible in smaller, skill-based, service, retail, and semi-domestic trades: dressmaking, millinery, lodging and boarding houses, cafes, confectionery, hairdressing/beauty, nursing/maternity, music/teaching, and small retail. This suggests many businesses may have been capitalised through skill, rooms, stock, tenancy, family resources, widowhood/inheritance, supplier credit, informal loans, or goodwill purchase rather than formal bank finance.
+
+For Chinese businesses, the safest base signal remains explicit `Chinese` text in Sands, supplemented only cautiously by Cantonese surname romanisation candidates. Chinese laundries are the dominant visible category, but the directory increasingly anonymises them: 1925 has 95 of 96 Chinese laundry records effectively generic/anonymous, and 1935 has 104 of 105. That is a directory and racial-classification signal as much as a business signal.
+
+Chinese business geography starts from the obvious Little Bourke Street/CBD centre but spreads through suburban strips and regional/goldfields-adjacent communities. Beyond laundries, visible categories include merchants/importers, cabinet and furniture makers, herbalists, grocers, restaurateurs, confectioners, and other small retail/service trades. Likely capital routes to investigate include kinship and district networks, clan/community credit, rotating credit, supplier credit, partnerships, transnational merchant networks, and exclusion from mainstream finance.
+
+Useful external sources for this question include probate and wills, insolvency records, company and business-name registrations, rate books, newspaper advertisements, court records, bank and building-society histories, benevolent/friendly society records, Chinese association records, immigration and naturalisation files, and local histories. Sands can show visible businesses, trades, addresses, continuity, and disappearance; it cannot directly show startup capital.
+
 ### Industry And Noxious Trades
 
 CBD noxious/heavy/livestock reports distinguish likely physical sites from office/broker/merchant listings. Late CBD records often show the business presence of dirty or bulky trades, not necessarily the dirty work itself.

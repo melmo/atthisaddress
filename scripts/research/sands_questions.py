@@ -471,6 +471,219 @@ RAG_DEALER_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+COLONIAL_ECONOMY_PATTERNS = {
+    "wool_pastoral": [
+        r"\bwool\b",
+        r"\bpastoral\b",
+        r"\bstock\s*&\s*station\b",
+        r"\bstock and station\b",
+        r"\bstation agents?\b",
+        r"\blive stock\b",
+        r"\bcattle\b",
+        r"\bsheep\b",
+        r"\bhides?\b",
+        r"\bskin merchants?\b",
+        r"\bskin brokers?\b",
+        r"\bhide\s*&\s*skin\b",
+        r"\btallow\b",
+        r"\bproduce brokers?\b",
+        r"\bproduce merchants?\b",
+    ],
+    "finance_banking": [
+        r"\bbanks?\b",
+        r"\bbanking\b",
+        r"\bfinance\b",
+        r"\bfinancial\b",
+        r"\bmortgage\b",
+        r"\bbuilding societies\b",
+        r"\binvestment\b",
+        r"\bloan\b",
+        r"\bcredit foncier\b",
+        r"\btrustee\b",
+    ],
+    "land_real_estate": [
+        r"\bestate agents?\b",
+        r"\breal estate\b",
+        r"\bland agents?\b",
+        r"\bland brokers?\b",
+        r"\bauctioneers?\b",
+        r"\bvaluators?\b",
+        r"\bproperty\b",
+        r"\bsubdivision\b",
+    ],
+    "stock_share_speculation": [
+        r"\bstock\s*&\s*share\b",
+        r"\bstock and share\b",
+        r"\bshare brokers?\b",
+        r"\bsharebrokers?\b",
+        r"\bmining brokers?\b",
+        r"\bexchange\b",
+    ],
+    "gold_mining": [
+        r"\bgold buyers?\b",
+        r"\bgold mines?\b",
+        r"\bgold mining\b",
+        r"\bgold dredg",
+        r"\bmining\b",
+        r"\bmines?\b",
+        r"\bmineral\b",
+        r"\bassayers?\b",
+        r"\bquartz\b",
+        r"\bdredging\b",
+    ],
+    "shipping_export": [
+        r"\bshipping\b",
+        r"\bship owners?\b",
+        r"\bshipbrokers?\b",
+        r"\bsteamship\b",
+        r"\bsteam ship\b",
+        r"\bexporters?\b",
+        r"\bimporters?\b",
+        r"\bcustoms agents?\b",
+        r"\bforwarding agents?\b",
+        r"\bfreight\b",
+        r"\bwharf\b",
+        r"\bmarine stores?\b",
+    ],
+    "insurance_trust": [
+        r"\binsurance\b",
+        r"\bassurance\b",
+        r"\btrustee\b",
+        r"\bexecutor\b",
+        r"\bguarantee\b",
+        r"\bindemnity\b",
+    ],
+}
+
+COMMUNICATIONS_PATTERNS = {
+    "newspapers_publishing": [
+        r"\bnewspapers?\b",
+        r"\bperiodicals?\b",
+        r"\bpublishers?\b",
+        r"\bpublishing\b",
+        r"\bpress\b",
+        r"\bjournal\b",
+        r"\bmagazines?\b",
+    ],
+    "printing_lithography": [
+        r"\bprinters?\b",
+        r"\bprinting\b",
+        r"\blithographers?\b",
+        r"\blithography\b",
+        r"\btypesetters?\b",
+        r"\bphoto-?engravers?\b",
+        r"\bengravers?\b",
+        r"\bbookbinders?\b",
+    ],
+    "post_courier": [
+        r"\bpost offices?\b",
+        r"\bpostal\b",
+        r"\bmail\b",
+        r"\bcouriers?\b",
+        r"\bdelivery services?\b",
+        r"\bparcel\b",
+        r"\bcarriers?\b",
+        r"\bmessenger services?\b",
+    ],
+    "telephone_telegraph": [
+        r"\btelephone\b",
+        r"\btelephones?\b",
+        r"\btelegraph\b",
+        r"\btelegraphs?\b",
+        r"\bcable\b",
+        r"\bintercommunication\b",
+        r"\bswitchboards?\b",
+    ],
+    "radio_wireless": [
+        r"\bradio\b",
+        r"\bradios?\b",
+        r"\bwireless\b",
+        r"\btelevision\b",
+        r"\btv\b",
+        r"\btransmitters?\b",
+        r"\breceivers?\b",
+    ],
+    "advertising_signage": [
+        r"\badvertising\b",
+        r"\badvertisers?\b",
+        r"\bsignwriters?\b",
+        r"\bsigns?\b",
+        r"\bbillposters?\b",
+        r"\bposter\b",
+        r"\bdisplay\b",
+        r"\bcommercial artists?\b",
+    ],
+    "stationery_newsagents": [
+        r"\bstationers?\b",
+        r"\bstationery\b",
+        r"\bnewsagents?\b",
+        r"\bbooksellers?\b",
+        r"\bbook sellers?\b",
+        r"\blibraries?\b",
+        r"\bcirculating libraries?\b",
+    ],
+    "photography_reproduction": [
+        r"\bphotographers?\b",
+        r"\bphotography\b",
+        r"\bphotographic\b",
+        r"\bphotostat\b",
+        r"\bblue printers?\b",
+        r"\bblueprinters?\b",
+        r"\bcopying\b",
+        r"\bduplicating\b",
+        r"\breproduction\b",
+    ],
+}
+
+METROPOLITAN_MAIL_PATTERNS = {
+    "official_post": [
+        r"\bpost offices?\b",
+        r"\bpostal services?\b",
+        r"\bmail service\b",
+    ],
+    "mailing_direct_mail": [
+        r"\bdirect mail\b",
+        r"\bmailing services?\b",
+        r"\bmail advertising\b",
+        r"\badvertising - direct mail\b",
+        r"\bautomail\b",
+    ],
+    "messenger_services": [
+        r"\bmessenger services?\b",
+        r"\bmessengers?\b",
+        r"\bdespatch\b",
+        r"\bdispatch\b",
+    ],
+    "parcel_cash_delivery": [
+        r"\bparcel\b",
+        r"\bcash carriers?\b",
+        r"\bcouriers?\b",
+        r"\bdelivery services?\b",
+        r"\bpick-?up\b",
+    ],
+    "carriers_cartage": [
+        r"\bcarriers?\b",
+        r"\bcartage\b",
+        r"\bmotor carriers?\b",
+    ],
+    "forwarding_agents": [
+        r"\bforwarding agents?\b",
+        r"\bfreight forward",
+    ],
+    "newspaper_distribution": [
+        r"\bnewspaper delivery\b",
+        r"\bnewspaper distributors?\b",
+        r"\bnews distributors?\b",
+    ],
+    "telegraph_telephone_substitutes": [
+        r"\btelegraph\b",
+        r"\btelegraphs?\b",
+        r"\btelephone\b",
+        r"\btelephones?\b",
+        r"\bcable\b",
+    ],
+}
+
 WEIRD_PENALTY_TERMS = {
     "retail",
     "agents",
@@ -1119,6 +1332,78 @@ def is_noxious_like(record: Dict[str, Any]) -> bool:
 
 def is_medical_like(record: Dict[str, Any]) -> bool:
     return contains_any(lower_text(record.get("business_type"), record.get("business_name")), MEDICAL_TERMS)
+
+
+def colonial_economy_categories(record: Dict[str, Any]) -> List[str]:
+    trade = lower_text(record.get("business_type"))
+    name = lower_text(record.get("business_name"))
+    categories = []
+    for category, patterns in COLONIAL_ECONOMY_PATTERNS.items():
+        haystack = f"{trade} {name}" if category == "gold_mining" else trade
+        if any(re.search(pattern, haystack) for pattern in patterns):
+            categories.append(category)
+    if "finance_banking" in categories and "insurance_trust" in categories:
+        categories = sorted(set(categories))
+    return sorted(set(categories))
+
+
+def colonial_economy_row(record: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    categories = colonial_economy_categories(record)
+    if not categories:
+        return None
+    return {
+        **compact_record(record),
+        "categories": categories,
+        "primary_category": categories[0],
+        "street_hierarchy": cbd_street_hierarchy(record),
+        "broad_geography": broad_geography(record),
+    }
+
+
+def communications_categories(record: Dict[str, Any]) -> List[str]:
+    trade = lower_text(record.get("business_type"))
+    categories = []
+    for category, patterns in COMMUNICATIONS_PATTERNS.items():
+        if any(re.search(pattern, trade) for pattern in patterns):
+            categories.append(category)
+    return sorted(set(categories))
+
+
+def communications_row(record: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    categories = communications_categories(record)
+    if not categories:
+        return None
+    return {
+        **compact_record(record),
+        "categories": categories,
+        "primary_category": categories[0],
+        "street_hierarchy": cbd_street_hierarchy(record),
+        "broad_geography": broad_geography(record),
+    }
+
+
+def metropolitan_mail_categories(record: Dict[str, Any]) -> List[str]:
+    trade = lower_text(record.get("business_type"))
+    categories = []
+    for category, patterns in METROPOLITAN_MAIL_PATTERNS.items():
+        if any(re.search(pattern, trade) for pattern in patterns):
+            categories.append(category)
+    if "carriers_cartage" in categories and "forwarding_agents" in categories:
+        categories.remove("carriers_cartage")
+    return categories
+
+
+def metropolitan_mail_row(record: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    categories = metropolitan_mail_categories(record)
+    if not categories:
+        return None
+    return {
+        **compact_record(record),
+        "categories": categories,
+        "primary_category": categories[0],
+        "street_hierarchy": cbd_street_hierarchy(record),
+        "broad_geography": broad_geography(record),
+    }
 
 
 def timeline(records: List[Dict[str, Any]]) -> Dict[int, int]:
@@ -2652,6 +2937,447 @@ def run_cbd_street_hierarchy(all_records: List[Dict[str, Any]], output_dir: Path
     print(f"Wrote cbd-street-hierarchy: {len(rows):,} CBD records to {destination}")
 
 
+def run_colonial_economy(all_records: List[Dict[str, Any]], output_dir: Path, max_records: int) -> None:
+    destination = output_dir / "colonial-economy"
+    destination.mkdir(parents=True, exist_ok=True)
+
+    rows = []
+    for record in all_records:
+        row = colonial_economy_row(record)
+        if row:
+            rows.append(row)
+    rows = sorted(
+        rows,
+        key=lambda item: (
+            item.get("year") or 0,
+            item.get("primary_category") or "",
+            item.get("adopted_locality") or "",
+            item.get("adopted_street_label") or "",
+            item.get("business_type") or "",
+            item.get("business_name") or "",
+        ),
+    )
+
+    category_order = list(COLONIAL_ECONOMY_PATTERNS.keys())
+    by_year = collections.defaultdict(collections.Counter)
+    by_category_year = collections.defaultdict(collections.Counter)
+    by_category_trade = collections.defaultdict(collections.Counter)
+    by_category_locality = collections.defaultdict(collections.Counter)
+    by_category_street = collections.defaultdict(collections.Counter)
+    by_category_hierarchy = collections.defaultdict(collections.Counter)
+    by_category_geo = collections.defaultdict(collections.Counter)
+    examples = collections.defaultdict(list)
+
+    for row in rows:
+        year = row.get("year")
+        if year is None:
+            continue
+        by_year[year]["total"] += 1
+        for category in row["categories"]:
+            by_year[year][category] += 1
+            by_category_year[category][year] += 1
+            by_category_trade[category][row.get("business_type") or "(blank)"] += 1
+            by_category_locality[category][row.get("adopted_locality") or "(blank)"] += 1
+            by_category_street[category][row.get("adopted_street_locality_label") or "(blank)"] += 1
+            by_category_hierarchy[category][row.get("street_hierarchy") or "(not CBD core)"] += 1
+            by_category_geo[category][row.get("broad_geography") or "(blank)"] += 1
+            if len(examples[category]) < 60:
+                examples[category].append(row)
+
+    def ranked(counter: collections.Counter, limit: int = 20) -> List[Dict[str, Any]]:
+        return [{"value": value, "count": count} for value, count in counter.most_common(limit)]
+
+    payload = {
+        "matched_count": len(rows),
+        "exported_count": min(len(rows), max_records),
+        "categories": category_order,
+        "timeline": {
+            str(year): {"total": by_year[year]["total"], **{category: by_year[year][category] for category in category_order}}
+            for year in sorted(by_year)
+        },
+        "category_timeline": {
+            category: dict(sorted(by_category_year[category].items()))
+            for category in category_order
+        },
+        "top_trades_by_category": {
+            category: ranked(by_category_trade[category], 25)
+            for category in category_order
+        },
+        "top_localities_by_category": {
+            category: ranked(by_category_locality[category], 20)
+            for category in category_order
+        },
+        "top_street_localities_by_category": {
+            category: ranked(by_category_street[category], 20)
+            for category in category_order
+        },
+        "street_hierarchy_by_category": {
+            category: dict(by_category_hierarchy[category])
+            for category in category_order
+        },
+        "broad_geography_by_category": {
+            category: dict(by_category_geo[category])
+            for category in category_order
+        },
+        "examples": dict(examples),
+        "records": rows[:max_records],
+    }
+
+    (destination / "analysis.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8")
+    (destination / "records.json").write_text(json.dumps(rows[:max_records], ensure_ascii=False, indent=2), encoding="utf8")
+
+    lines = [
+        "# Colonial Economy, Wool, Finance, Land, And Gold",
+        "",
+        "Exploratory report on Sands records connected to colonial/metropolitan economic control: wool and pastoral commerce, banking and finance, land and real estate, stock/share speculation, gold/mining, shipping/export, and insurance/trust infrastructure.",
+        "",
+        "## Caveats",
+        "",
+        "- This is a keyword classification of directory trade labels, not a full economic history.",
+        "- Categories overlap. A wool broker can also be a produce broker; mining finance can appear under stock/share or gold/mining.",
+        "- `shipping_export` includes importers and exporters, so it is broader than port activity.",
+        "- `gold_mining` matches mining/mines as well as explicit gold, so it captures mining capital more broadly.",
+        "",
+        "## Timeline",
+        "",
+        "| Year | Total | Wool/pastoral | Finance/banking | Land/real estate | Stock/share | Gold/mining | Shipping/export | Insurance/trust |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for year in sorted(by_year):
+        counter = by_year[year]
+        lines.append(
+            f"| {year} | {counter['total']} | {counter['wool_pastoral']} | {counter['finance_banking']} | "
+            f"{counter['land_real_estate']} | {counter['stock_share_speculation']} | {counter['gold_mining']} | "
+            f"{counter['shipping_export']} | {counter['insurance_trust']} |"
+        )
+
+    lines.extend(["", "## Category Profiles", ""])
+    for category in category_order:
+        lines.append(f"### {category}")
+        lines.append("")
+        lines.append("Top trades:")
+        for item in payload["top_trades_by_category"][category][:12]:
+            lines.append(f"- {item['value']}: {item['count']}")
+        lines.append("")
+        lines.append("Top street/localities:")
+        for item in payload["top_street_localities_by_category"][category][:10]:
+            lines.append(f"- {item['value']}: {item['count']}")
+        lines.append("")
+        lines.append("Broad geography:")
+        for value, count in sorted(payload["broad_geography_by_category"][category].items(), key=lambda item: (-item[1], item[0])):
+            lines.append(f"- {value}: {count}")
+        lines.append("")
+
+    lines.extend(["", "## Examples By Category", ""])
+    for category in category_order:
+        lines.append(f"### {category}")
+        lines.append("")
+        for row in examples[category][:20]:
+            lines.append(
+                f"- {row.get('year')} | {row.get('adopted_street_locality_label')} | "
+                f"{', '.join(row.get('categories') or [])} | {row.get('business_name')} | "
+                f"{row.get('business_type')} | {row.get('address')}"
+            )
+        lines.append("")
+
+    (destination / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf8")
+    print(f"Wrote colonial-economy: {len(rows):,} records to {destination}")
+
+
+def run_communications(all_records: List[Dict[str, Any]], output_dir: Path, max_records: int) -> None:
+    destination = output_dir / "communications"
+    destination.mkdir(parents=True, exist_ok=True)
+
+    rows = []
+    for record in all_records:
+        row = communications_row(record)
+        if row:
+            rows.append(row)
+    rows = sorted(
+        rows,
+        key=lambda item: (
+            item.get("year") or 0,
+            item.get("primary_category") or "",
+            item.get("adopted_locality") or "",
+            item.get("adopted_street_label") or "",
+            item.get("business_type") or "",
+            item.get("business_name") or "",
+        ),
+    )
+
+    category_order = list(COMMUNICATIONS_PATTERNS.keys())
+    by_year = collections.defaultdict(collections.Counter)
+    by_category_year = collections.defaultdict(collections.Counter)
+    by_category_trade = collections.defaultdict(collections.Counter)
+    by_category_street = collections.defaultdict(collections.Counter)
+    by_category_locality = collections.defaultdict(collections.Counter)
+    by_category_geo = collections.defaultdict(collections.Counter)
+    by_category_hierarchy = collections.defaultdict(collections.Counter)
+    examples = collections.defaultdict(list)
+
+    for row in rows:
+        year = row.get("year")
+        if year is None:
+            continue
+        by_year[year]["total"] += 1
+        for category in row["categories"]:
+            by_year[year][category] += 1
+            by_category_year[category][year] += 1
+            by_category_trade[category][row.get("business_type") or "(blank)"] += 1
+            by_category_street[category][row.get("adopted_street_locality_label") or "(blank)"] += 1
+            by_category_locality[category][row.get("adopted_locality") or "(blank)"] += 1
+            by_category_geo[category][row.get("broad_geography") or "(blank)"] += 1
+            by_category_hierarchy[category][row.get("street_hierarchy") or "(not CBD core)"] += 1
+            if len(examples[category]) < 60:
+                examples[category].append(row)
+
+    def ranked(counter: collections.Counter, limit: int = 20) -> List[Dict[str, Any]]:
+        return [{"value": value, "count": count} for value, count in counter.most_common(limit)]
+
+    payload = {
+        "matched_count": len(rows),
+        "exported_count": min(len(rows), max_records),
+        "categories": category_order,
+        "timeline": {
+            str(year): {"total": by_year[year]["total"], **{category: by_year[year][category] for category in category_order}}
+            for year in sorted(by_year)
+        },
+        "category_timeline": {
+            category: dict(sorted(by_category_year[category].items()))
+            for category in category_order
+        },
+        "top_trades_by_category": {
+            category: ranked(by_category_trade[category], 25)
+            for category in category_order
+        },
+        "top_street_localities_by_category": {
+            category: ranked(by_category_street[category], 20)
+            for category in category_order
+        },
+        "top_localities_by_category": {
+            category: ranked(by_category_locality[category], 20)
+            for category in category_order
+        },
+        "broad_geography_by_category": {
+            category: dict(by_category_geo[category])
+            for category in category_order
+        },
+        "street_hierarchy_by_category": {
+            category: dict(by_category_hierarchy[category])
+            for category in category_order
+        },
+        "examples": dict(examples),
+        "records": rows[:max_records],
+    }
+
+    (destination / "analysis.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8")
+    (destination / "records.json").write_text(json.dumps(rows[:max_records], ensure_ascii=False, indent=2), encoding="utf8")
+
+    lines = [
+        "# Communications Infrastructure And Media",
+        "",
+        "Exploratory report on Sands records connected to newspapers, publishing, printing, post/couriers, telegraph/telephone, radio/wireless, advertising/signage, stationers/newsagents, and photographic/reproduction trades.",
+        "",
+        "## Caveats",
+        "",
+        "- This is a keyword classification of directory trade labels, not a complete history of communication systems.",
+        "- Printing and lithography include commercial printing as well as media production.",
+        "- `post_courier` includes carriers and parcel/delivery services, so it is broader than the state postal system.",
+        "- Radio/wireless and television terms mostly appear in later directories.",
+        "",
+        "## Timeline",
+        "",
+        "| Year | Total | Newspapers/publishing | Printing/lithography | Post/courier | Telephone/telegraph | Radio/wireless | Advertising/signage | Stationers/newsagents | Photography/reproduction |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for year in sorted(by_year):
+        counter = by_year[year]
+        lines.append(
+            f"| {year} | {counter['total']} | {counter['newspapers_publishing']} | {counter['printing_lithography']} | "
+            f"{counter['post_courier']} | {counter['telephone_telegraph']} | {counter['radio_wireless']} | "
+            f"{counter['advertising_signage']} | {counter['stationery_newsagents']} | {counter['photography_reproduction']} |"
+        )
+
+    lines.extend(["", "## Category Profiles", ""])
+    for category in category_order:
+        lines.append(f"### {category}")
+        lines.append("")
+        lines.append("Top trades:")
+        for item in payload["top_trades_by_category"][category][:12]:
+            lines.append(f"- {item['value']}: {item['count']}")
+        lines.append("")
+        lines.append("Top street/localities:")
+        for item in payload["top_street_localities_by_category"][category][:10]:
+            lines.append(f"- {item['value']}: {item['count']}")
+        lines.append("")
+        lines.append("Broad geography:")
+        for value, count in sorted(payload["broad_geography_by_category"][category].items(), key=lambda item: (-item[1], item[0])):
+            lines.append(f"- {value}: {count}")
+        lines.append("")
+
+    lines.extend(["", "## Examples By Category", ""])
+    for category in category_order:
+        lines.append(f"### {category}")
+        lines.append("")
+        for row in examples[category][:20]:
+            lines.append(
+                f"- {row.get('year')} | {row.get('adopted_street_locality_label')} | "
+                f"{', '.join(row.get('categories') or [])} | {row.get('business_name')} | "
+                f"{row.get('business_type')} | {row.get('address')}"
+            )
+        lines.append("")
+
+    (destination / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf8")
+    print(f"Wrote communications: {len(rows):,} records to {destination}")
+
+
+def run_metropolitan_mail(all_records: List[Dict[str, Any]], output_dir: Path, max_records: int) -> None:
+    destination = output_dir / "metropolitan-mail"
+    destination.mkdir(parents=True, exist_ok=True)
+
+    rows = []
+    for record in all_records:
+        row = metropolitan_mail_row(record)
+        if row:
+            rows.append(row)
+    rows = sorted(
+        rows,
+        key=lambda item: (
+            item.get("year") or 0,
+            item.get("primary_category") or "",
+            item.get("adopted_locality") or "",
+            item.get("adopted_street_label") or "",
+            item.get("business_type") or "",
+            item.get("business_name") or "",
+        ),
+    )
+
+    category_order = list(METROPOLITAN_MAIL_PATTERNS.keys())
+    by_year = collections.defaultdict(collections.Counter)
+    by_category_year = collections.defaultdict(collections.Counter)
+    by_category_trade = collections.defaultdict(collections.Counter)
+    by_category_street = collections.defaultdict(collections.Counter)
+    by_category_locality = collections.defaultdict(collections.Counter)
+    by_category_geo = collections.defaultdict(collections.Counter)
+    by_category_hierarchy = collections.defaultdict(collections.Counter)
+    examples = collections.defaultdict(list)
+
+    for row in rows:
+        year = row.get("year")
+        if year is None:
+            continue
+        by_year[year]["total"] += 1
+        for category in row["categories"]:
+            by_year[year][category] += 1
+            by_category_year[category][year] += 1
+            by_category_trade[category][row.get("business_type") or "(blank)"] += 1
+            by_category_street[category][row.get("adopted_street_locality_label") or "(blank)"] += 1
+            by_category_locality[category][row.get("adopted_locality") or "(blank)"] += 1
+            by_category_geo[category][row.get("broad_geography") or "(blank)"] += 1
+            by_category_hierarchy[category][row.get("street_hierarchy") or "(not CBD core)"] += 1
+            if len(examples[category]) < 80:
+                examples[category].append(row)
+
+    def ranked(counter: collections.Counter, limit: int = 20) -> List[Dict[str, Any]]:
+        return [{"value": value, "count": count} for value, count in counter.most_common(limit)]
+
+    payload = {
+        "matched_count": len(rows),
+        "exported_count": min(len(rows), max_records),
+        "categories": category_order,
+        "timeline": {
+            str(year): {"total": by_year[year]["total"], **{category: by_year[year][category] for category in category_order}}
+            for year in sorted(by_year)
+        },
+        "category_timeline": {
+            category: dict(sorted(by_category_year[category].items()))
+            for category in category_order
+        },
+        "top_trades_by_category": {
+            category: ranked(by_category_trade[category], 25)
+            for category in category_order
+        },
+        "top_street_localities_by_category": {
+            category: ranked(by_category_street[category], 20)
+            for category in category_order
+        },
+        "top_localities_by_category": {
+            category: ranked(by_category_locality[category], 20)
+            for category in category_order
+        },
+        "broad_geography_by_category": {
+            category: dict(by_category_geo[category])
+            for category in category_order
+        },
+        "street_hierarchy_by_category": {
+            category: dict(by_category_hierarchy[category])
+            for category in category_order
+        },
+        "examples": dict(examples),
+        "records": rows[:max_records],
+    }
+
+    (destination / "analysis.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8")
+    (destination / "records.json").write_text(json.dumps(rows[:max_records], ensure_ascii=False, indent=2), encoding="utf8")
+
+    lines = [
+        "# Metropolitan Mail, Messengers, And Carriers",
+        "",
+        "Exploratory report splitting the broad post/courier signal into official post, mailing/direct mail, messenger services, parcel/cash delivery, carriers/cartage, forwarding agents, newspaper distribution, and telegraph/telephone-adjacent services.",
+        "",
+        "## Caveats",
+        "",
+        "- This is a directory trade-label report, not a Post Office operational timetable.",
+        "- Sands appears to capture very few official post-office records; most practical delivery records are private carriers, cartage contractors, forwarding agents, and later direct-mail or messenger businesses.",
+        "- `carriers_cartage` is broad and includes goods movement, not just letters or parcels.",
+        "- Telegraph and telephone terms are included as communication substitutes/complements, but they are not mail services.",
+        "",
+        "## Timeline",
+        "",
+        "| Year | Total | Official post | Mailing/direct mail | Messenger services | Parcel/cash delivery | Carriers/cartage | Forwarding agents | Newspaper distribution | Telegraph/telephone |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for year in sorted(by_year):
+        counter = by_year[year]
+        lines.append(
+            f"| {year} | {counter['total']} | {counter['official_post']} | {counter['mailing_direct_mail']} | "
+            f"{counter['messenger_services']} | {counter['parcel_cash_delivery']} | {counter['carriers_cartage']} | "
+            f"{counter['forwarding_agents']} | {counter['newspaper_distribution']} | {counter['telegraph_telephone_substitutes']} |"
+        )
+
+    lines.extend(["", "## Category Profiles", ""])
+    for category in category_order:
+        lines.append(f"### {category}")
+        lines.append("")
+        lines.append("Top trades:")
+        for item in payload["top_trades_by_category"][category][:12]:
+            lines.append(f"- {item['value']}: {item['count']}")
+        lines.append("")
+        lines.append("Top street/localities:")
+        for item in payload["top_street_localities_by_category"][category][:10]:
+            lines.append(f"- {item['value']}: {item['count']}")
+        lines.append("")
+        lines.append("Broad geography:")
+        for value, count in sorted(payload["broad_geography_by_category"][category].items(), key=lambda item: (-item[1], item[0])):
+            lines.append(f"- {value}: {count}")
+        lines.append("")
+
+    lines.extend(["", "## Examples By Category", ""])
+    for category in category_order:
+        lines.append(f"### {category}")
+        lines.append("")
+        for row in examples[category][:20]:
+            lines.append(
+                f"- {row.get('year')} | {row.get('adopted_street_locality_label')} | "
+                f"{', '.join(row.get('categories') or [])} | {row.get('business_name')} | "
+                f"{row.get('business_type')} | {row.get('address')}"
+            )
+        lines.append("")
+
+    (destination / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf8")
+    print(f"Wrote metropolitan-mail: {len(rows):,} records to {destination}")
+
+
 def run_question(
     question_id: str,
     all_records: List[Dict[str, Any]],
@@ -2684,6 +3410,15 @@ def run_question(
     if question_id == "cbd-street-hierarchy":
         run_cbd_street_hierarchy(all_records, output_dir, max_records)
         return
+    if question_id == "colonial-economy":
+        run_colonial_economy(all_records, output_dir, max_records)
+        return
+    if question_id == "communications":
+        run_communications(all_records, output_dir, max_records)
+        return
+    if question_id == "metropolitan-mail":
+        run_metropolitan_mail(all_records, output_dir, max_records)
+        return
     question = questions[question_id]
     records = [record for record in all_records if question["filter"](record)]
     records = sorted(records, key=lambda record: (record.get("year") or 0, record.get("address") or ""))
@@ -2705,6 +3440,9 @@ def main() -> None:
         "noxious-cbd",
         "rag-trade",
         "cbd-street-hierarchy",
+        "colonial-economy",
+        "communications",
+        "metropolitan-mail",
         "weird-trades",
     ]
     if args.list:

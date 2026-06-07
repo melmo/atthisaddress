@@ -28,6 +28,9 @@ npm run sands:question -- missing-friends
 npm run sands:question -- noxious-cbd
 npm run sands:question -- rag-trade
 npm run sands:question -- cbd-street-hierarchy
+npm run sands:question -- colonial-economy
+npm run sands:question -- communications
+npm run sands:question -- metropolitan-mail
 ```
 
 ## Outputs
@@ -58,6 +61,9 @@ Generated report folders are ignored by git.
 - `noxious-cbd`: heavy, noxious, fuel, animal-product, livestock/meat, and transport-yard records in the CBD core and near-CBD fringe, with a rough physical-site versus office/broker confidence label.
 - `rag-trade`: dressmaking, tailoring, drapery, textile/clothing manufacture, wholesalers/dealers, millinery, footwear, hosiery, fur/leather apparel, knitting/yarn, and raw-textile commerce.
 - `cbd-street-hierarchy`: compares major CBD streets, Little streets, lanes/places/courts, and other CBD streets across broad trade/signalling categories.
+- `colonial-economy`: wool/pastoral commerce, finance, land speculation, stock/share brokers, gold/mining, shipping/export, and insurance/trust infrastructure.
+- `communications`: newspapers, publishing, printing, post/courier, telephone/telegraph, radio/wireless, advertising/signage, stationers/newsagents, and photographic/reproduction trades.
+- `metropolitan-mail`: narrower split of the post/courier signal into official post, direct mail, messengers, parcel/cash delivery, carriers/cartage, forwarding agents, newspaper distribution, and telegraph/telephone-adjacent services.
 - `weird-trades`: rare, long, or unusually specific trade labels ranked for inspection.
 
 `noxious-cbd` also writes:
@@ -78,6 +84,21 @@ Generated report folders are ignored by git.
 - `analysis.json`: street-hierarchy timelines, signal shares, top trades/streets, and major/little street pair comparisons.
 - `records.json`: capped export of CBD records with street hierarchy and signal flags.
 
+`colonial-economy` also writes:
+
+- `analysis.json`: timelines, category profiles, geography, street/locality rankings, and examples.
+- `records.json`: capped export of classified records with overlapping colonial-economy categories.
+
+`communications` also writes:
+
+- `analysis.json`: timelines, category profiles, geography, street/locality rankings, and examples.
+- `records.json`: capped export of classified communications/media infrastructure records.
+
+`metropolitan-mail` also writes:
+
+- `analysis.json`: timelines, category profiles, geography, street/locality rankings, and examples.
+- `records.json`: capped export of classified mail, messenger, carrier, and communication-substitute records.
+
 ## Caveats
 
 These are keyword reports, not finished historical claims.
@@ -95,5 +116,11 @@ The noxious CBD report is a keyword classification of trade labels. A central ci
 The rag-trade report is intentionally broad. `raw_textiles` includes wool brokers and wool merchants, which may be pastoral commodity commerce rather than fashion production. Flinders Lane uses the canonical street label plus address-text detection as a fallback.
 
 The CBD street-hierarchy report uses broad text signals from other reports. Top trades are all trades within a hierarchy, not necessarily trades contributing to a specific signal such as rag trade.
+
+The colonial-economy report uses overlapping keyword categories. It is designed to reveal control systems and commercial geography, not to isolate one formal industry class.
+
+The communications report is broad. Printing, advertising, photography, stationery, newsagents, and couriers are adjacent systems rather than one formal communications industry.
+
+The metropolitan-mail report is still a trade-label report, not a Post Office timetable. Sands captures many private carriers/cartage contractors and forwarding agents, but very few explicit official postal-system records.
 
 The weird-trades score is a prompt for inspection, not an objective measure.
