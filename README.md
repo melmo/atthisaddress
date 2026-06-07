@@ -60,6 +60,28 @@ npm run build:sqlite -- --mode exploratory
 
 SQLite is the primary Phase 1 data store. It is generated at `data/at-this-address.sqlite`; the JSON output remains useful for debugging and static experiments. SQLite is the Phase 1 choice because the app is local, single-user, and exploratory. The schema and query layer should stay close to a future Postgres/PostGIS shape. See [docs/architecture-decisions.md](docs/architecture-decisions.md).
 
+## Exploratory Research Workflows
+
+The repo also includes standalone Sands research workflows. These use the existing raw CSV and write ignored outputs under `reports/sands/`, `scripts/umap/output/`, and `public/data/umap/`.
+
+Run the UMAP workflow:
+
+```sh
+python3 -m pip install -r scripts/umap/requirements.txt
+npm run umap:sands -- --run-name semantic-trade-10k --sample-size 10000 --text-mode semantic-trade
+npm run umap:analyse -- public/data/umap/semantic-trade-10k/sands_umap.json
+```
+
+Run question-driven reports:
+
+```sh
+npm run sands:question -- --list
+npm run sands:question -- rag-trade
+npm run sands:question -- cbd-street-hierarchy
+```
+
+See [docs/umap-sands.md](docs/umap-sands.md), [docs/sands-question-reports.md](docs/sands-question-reports.md), and [docs/research-directions.md](docs/research-directions.md).
+
 ## Local API
 
 Start the SQLite-backed local API:
@@ -119,6 +141,6 @@ See [docs/environment.md](docs/environment.md).
 
 ## Development Status
 
-This repository currently contains project notes, dataset inspection documentation, JSON/SQLite data pipeline scripts, a small SQLite-backed local API, and the first Mapbox map interface.
+This repository currently contains project notes, dataset inspection documentation, JSON/SQLite data pipeline scripts, a small SQLite-backed local API, the first Mapbox map interface, exploratory UMAP workflows, and question-driven Sands research reports.
 
 See [project.md](project.md) for the fuller concept, prompting philosophy, and future experiment ideas.

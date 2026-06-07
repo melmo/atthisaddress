@@ -2,13 +2,14 @@
 
 ## Current Focus
 
-Build Phase 1 as a local creative research instrument:
+Build Phase 1 as a local creative research instrument, with a second exploratory track for reading patterns in Sands records:
 
 1. Prepare the Sands & McDougall data into a local SQLite database and compact derived datasets where useful.
 2. Scaffold a React, TypeScript, and Mapbox map.
 3. Support click-to-nearest archival listing lookup.
 4. Display the selected listing and its quality metadata.
 5. Add a simple OpenAI-backed generation panel for short textual fragments.
+6. Use lightweight research scripts to test historical questions before turning them into product features.
 
 ## Immediate Next Steps
 
@@ -52,10 +53,21 @@ Build Phase 1 as a local creative research instrument:
 - [x] Display generated text beside the selected archival record.
 - [ ] Store generated fragments and prompt/model metadata in SQLite.
 
+### 5. Exploratory Sands Research
+
+- [x] Add a reproducible local UMAP workflow for Sands listings.
+- [x] Cache embeddings and keep generated outputs out of git.
+- [x] Add comparison modes for text-only, geo/year-only, and weighted text+geo/year UMAP runs.
+- [x] Add diagnostics for nearest-neighbour structure and common-vs-rare trade behaviour.
+- [x] Add question-driven reports for women signals, Chinese surname candidates, noxious/heavy CBD trades, rag trade geography, and CBD street hierarchy.
+- [x] Normalize street labels and use street-locality labels for suburbanisation reports.
+- [ ] Decide which research reports should become app-visible views.
+- [ ] Add a small curated findings document once interpretations stabilize.
+
 ## Deferred
 
 - Small-model comparison.
 - Local model inference.
-- Embeddings and latent-space visualisation.
 - Location-aware audio walk.
+- Generative city/block prototype based on Sands-derived street ecologies.
 - Any heavy design polish.

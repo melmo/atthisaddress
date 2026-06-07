@@ -33,7 +33,7 @@ npm run sands:question -- cbd-street-hierarchy
 
 Reports are written to `reports/sands/<question>/`:
 
-- `summary.md`: timeline, context share, top trades, top streets, top localities, and examples.
+- `summary.md`: timeline, context share, top trades, top street-localities or streets, top localities, and examples.
 - `records.json`: capped export of matching records, with `matched_count` and `exported_count`.
 - `timeline.json`: counts by directory year.
 
@@ -66,7 +66,7 @@ Generated report folders are ignored by git.
 
 `rag-trade` also writes:
 
-- `analysis.json`: timelines, category counts, broad geography, top streets/localities, Flinders Lane trades, factory/maker trades, and late-suburban rankings.
+- `analysis.json`: timelines, category counts, broad geography, top street-localities/localities, Flinders Lane trades, factory/maker trades, and late-suburban rankings.
 - `flinders-lane.json`: records detected as Flinders Lane from address text.
 - `factories-makers.json`: records whose trade label suggests manufacture, factory, mill, works, or making.
 - `late-suburban.json` / `late-suburban.csv`: post-1945 inner/outer suburban rag-trade records for corridor review.
