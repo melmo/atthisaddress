@@ -26,6 +26,11 @@ data/listings.*.json
 data/*.stats.json
 data/*.sqlite
 data/*.sqlite-*
+data/reference/ssa/
+public/data/sands_umap.json
+public/data/umap/
+scripts/umap/output/
+reports/sands/
 
 # OS/editor noise
 .DS_Store

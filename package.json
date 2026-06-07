@@ -9,6 +9,9 @@
     "preview": "vite preview",
     "build:listings": "node scripts/build-listings.mjs",
     "build:sqlite": "node scripts/build-sqlite.mjs",
+    "sands:question": "python3 scripts/research/sands_questions.py",
+    "umap:analyse": "python3 scripts/umap/analyse_umap.py",
+    "umap:sands": "python3 scripts/umap/sands_umap.py",
     "serve:api": "node scripts/serve-api.mjs"
   },
   "dependencies": {
