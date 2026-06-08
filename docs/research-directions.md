@@ -71,7 +71,11 @@ Useful external sources for this question include probate and wills, insolvency 
 
 CBD noxious/heavy/livestock reports distinguish likely physical sites from office/broker/merchant listings. Late CBD records often show the business presence of dirty or bulky trades, not necessarily the dirty work itself.
 
-## Generative City Direction
+## Potential Outputs
+
+The research reports can support several public-facing or writer-facing outputs without requiring the app to run heavy analysis live.
+
+### Historical Fiction Prompt Tool
 
 The reports can become a rulebook for a generative historical city tool.
 
@@ -93,6 +97,56 @@ Possible outputs:
 
 The important constraint is that generation should preserve uncertainty. The tool should say when it is sampling from patterns, when a record is directly observed, and when an interpretation is speculative.
 
+### Generative Poetry
+
+The original generative-poetry direction still fits the project: Sands records can become a poetic source text rather than only a research table.
+
+Full notes: [poetic-directions.md](poetic-directions.md)
+
+Possible forms:
+
+- address poems built from year, street, trade, proprietor name, and locality
+- street liturgies that repeat the commercial ecology of a block or strip
+- disappearance poems using trades, names, or streets that vanish between directory years
+- persona fragments for women proprietors, Chinese laundries, missing-friends agents, carriers, nurses, oyster bars, cordial makers, and other recurring figures
+- constraint-based poems where each line must be grounded in a real or sampled Sands record
+- contrast poems pairing geographic coordinates with UMAP neighbours: records far apart in the city but close in trade/name space, or close in place but semantically unlike
+
+The poetry layer should keep the archival relation visible. It can transform language, rhythm, and juxtaposition, but should distinguish direct record text from generated connective language.
+
+### Educational Resource
+
+The pre-run reports could become structured teaching material about how cities change:
+
+- guided questions by theme: Chinatown, women proprietors, rag trade, noxious industry, communications, colonial finance, suburbanisation
+- year-by-year comparison activities using timelines and example records
+- map-based prompts asking students to compare CBD streets, little streets, lanes, and suburban strips
+- source-literacy activities that ask what Sands can show, what it hides, and where external evidence is needed
+- short "claim, evidence, caveat" cards generated from report summaries
+
+This would keep the interpretive layer explicit: reports are prompts for historical inquiry, not finished answers.
+
+### Local History Research Tool
+
+The reports could also become a lightweight local-history interface for researchers, councils, schools, libraries, and family/local historians.
+
+One practical architecture would be:
+
+- pre-run the expensive reports and UMAP workflows offline
+- store compact report summaries, timelines, curated examples, SLV links, and capped record exports
+- let users query those prepared outputs by place, year, street, trade, cohort, or theme
+- optionally add a lightweight LLM layer that answers against the prepared reports only, with citations back to records and caveats
+- make uncertainty visible by separating direct record evidence, keyword classification, name inference, and speculative interpretation
+
+Useful query patterns:
+
+- "What was happening on Little Bourke Street in 1925?"
+- "Show women-run or women-named businesses near Northcote in the interwar period."
+- "What trades made Flinders Lane distinctive?"
+- "Where do Chinese laundries appear outside the CBD?"
+- "What dirty or bulky trades survived in central Melbourne after 1945?"
+- "Give me story leads from unusual businesses in Richmond around 1935."
+
 ## Next Good Experiments
 
 - Add explicit corridor grouping for repeated street names: `High Street Northcote-Thornbury-Preston`, `High Street Prahran/Armadale/St Kilda`, `Sydney Road Brunswick-Coburg`, etc.
@@ -100,6 +154,17 @@ The important constraint is that generation should preserve uncertainty. The too
 - Add report-level curated examples with SLV links for the strongest historical leads.
 - Compare street hierarchy against building/storey assumptions only if a reliable source can be added.
 - Decide which reports deserve frontend views and which should remain offline analysis.
+- Prototype a prepared-report query layer before connecting any live LLM. The first version can search and summarize static JSON/Markdown outputs deterministically.
+
+### Statistical Next Steps
+
+These should complement UMAP rather than replace it. UMAP gives visual and poetic proximity; these tools should make suspected patterns easier to test and explain.
+
+- Location quotients: measure what is unusually concentrated in a street, locality, corridor, or decade compared with the whole dataset. Useful for Collins Street doctors, Flinders Lane rag trade, Little Bourke Chinese businesses, women-named suburban strips, and noxious CBD remnants.
+- Co-occurrence and street ecology: identify trades and cohorts that tend to appear near each other in the same street, locality, or year. Useful for turning "street ecologies" into reportable patterns.
+- Change-over-time summaries: add peak years, before/after shares, slopes, and possible change points for cohorts and trades. Useful for women-name decline, Chinese laundry anonymisation, Flinders Lane peaks, oyster bars, noxious trades, and communications shifts.
+- Outlier detection: rank rare or surprising records by trade, trade/place, cohort/trade, year, geography, or UMAP isolation. Useful for historical fiction leads and manual research queues.
+- Correspondence analysis: use count tables such as trade by street, trade by locality, or trade by year to produce a more statistically interpretable companion to UMAP for categorical associations.
 
 ## Research Backlog
 
