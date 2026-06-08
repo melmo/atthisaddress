@@ -36,6 +36,54 @@ button {
   cursor: pointer;
 }
 
+.site-header,
+.site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline: 18px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--panel), transparent 4%);
+  border-color: color-mix(in srgb, var(--line), transparent 12%);
+  backdrop-filter: blur(10px);
+}
+
+.site-header {
+  top: 0;
+  min-height: 58px;
+  border-bottom: 1px solid;
+  box-shadow: 0 10px 30px rgb(23 32 42 / 10%);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  line-height: 1.1;
+}
+
+.site-footer {
+  bottom: 0;
+  min-height: 38px;
+  border-top: 1px solid;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.site-footer a {
+  color: var(--deep);
+  font-weight: 740;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
 .app-shell {
   position: relative;
   width: 100%;
@@ -51,9 +99,9 @@ button {
 
 .inspect-panel {
   position: absolute;
-  top: 16px;
+  top: 76px;
   right: 16px;
-  bottom: 16px;
+  bottom: 56px;
   width: min(390px, calc(100vw - 32px));
   display: grid;
   grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
@@ -368,14 +416,27 @@ code {
   border-radius: 6px;
 }
 
+.mapboxgl-ctrl-top-left {
+  top: 66px;
+}
+
 @media (max-width: 760px) {
+  .site-header,
+  .site-footer {
+    padding-inline: 12px;
+  }
+
+  .site-footer {
+    font-size: 0.76rem;
+  }
+
   .inspect-panel {
     top: auto;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 38px;
     width: 100%;
-    height: 43vh;
+    height: 42vh;
     min-height: 315px;
     border-right: 0;
     border-bottom: 0;

@@ -442,6 +442,23 @@ function ExplorePage() {
   );
 }
 
+function SiteHeader() {
+  return (
+    <header className="site-header">
+      <h1>Explore Sands &amp; McDougall</h1>
+    </header>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <a href="https://melaniethewlis.com">melaniethewlis.com</a>
+      <span>Copyright 2026</span>
+    </footer>
+  );
+}
+
 function HomePage() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
@@ -632,9 +649,13 @@ function HomePage() {
 }
 
 function App() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  if (path === "/explore") return <ExplorePage />;
-  return <HomePage />;
+  return (
+    <>
+      <SiteHeader />
+      <ExplorePage />
+      <SiteFooter />
+    </>
+  );
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

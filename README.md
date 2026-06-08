@@ -1,8 +1,8 @@
 # At This Address
 
-At This Address is an early-stage creative research prototype for exploring historical Melbourne through the Sands & McDougall business directories, map interaction, and language-model-generated textual fragments.
+At This Address is an early-stage creative research prototype for exploring historical Melbourne through the Sands & McDougall business directories and map interaction.
 
-The aim is not a polished product yet. The first goal is a fast local instrument for inspecting archival listings, clicking around Melbourne, and observing how models respond when grounded in imperfect historical records.
+The aim is not a polished product yet. The first goal is a fast instrument for inspecting archival listings and clicking around Melbourne.
 
 ## Project Shape
 
@@ -11,7 +11,7 @@ Phase 1 is intended to build:
 - A repeatable data pipeline for the Victorian Government Historical Business Listings dataset.
 - A React, TypeScript, and Mapbox map interface.
 - Click-to-nearest-listing exploration.
-- A generation panel that sends selected records to an OpenAI model and displays a short textual fragment.
+- A private generation experiment that sends selected records to an OpenAI model and displays a short textual fragment.
 
 The project is interested in archival traces, spatial uncertainty, material residue, model decay, ambiguity, and unexpected associations.
 
@@ -100,7 +100,7 @@ Current endpoints:
 - `GET /api/listings/:id`
 - `GET /api/listings/nearest?longitude=144.9631&latitude=-37.8136&limit=3`
 - `GET /api/listings?bbox=144.95,-37.82,144.98,-37.79&year=1896&limit=100`
-- `POST /api/generate` with `{ "vdpid": 383113 }`
+- `POST /api/generate` with `{ "vdpid": 383113 }` for local/private generation experiments
 
 ## Frontend
 
@@ -119,8 +119,8 @@ The map reads `VITE_MAPBOX_ACCESS_TOKEN` and `VITE_API_BASE_URL` from `.env`.
 
 Routes:
 
-- `/`: immersive map experience. The map starts quiet; click anywhere to reveal the nearest five listings, then generate a short fragment from any revealed record.
-- `/explore`: archive explorer. Shows clustered listing points and supports year filtering.
+- `/`: archive explorer. Shows clustered listing points, supports year filtering, and opens the nearest listing on map click.
+- `/explore`: same archive explorer route retained for existing links.
 
 ## Environment
 
@@ -130,10 +130,13 @@ Copy the example env file and add a Mapbox public access token:
 cp .env.example .env
 ```
 
-Required for the future map frontend:
+Required for the public map frontend:
 
 - `VITE_MAPBOX_ACCESS_TOKEN`
 - `VITE_API_BASE_URL`
+
+Optional for local/private generation experiments:
+
 - `OPENAI_API_KEY`
 - `OPENAI_MODEL`
 
